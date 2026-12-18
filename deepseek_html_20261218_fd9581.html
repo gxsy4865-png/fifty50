@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>خمسين خمسين - Gaming</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background: #0a0014;
+    color: #e0d4ff;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  /* خلفية 50 بكل مكان */
+  body::before {
+    content: "50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50";
+    position: fixed;
+    inset: 0;
+    font-size: 40px;
+    font-weight: 900;
+    color: rgba(0, 255, 255, 0.06);
+    line-height: 1.6;
+    letter-spacing: 8px;
+    word-spacing: 20px;
+    z-index: 0;
+    pointer-events: none;
+    word-break: break-all;
+  }
+
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(circle at 15% 20%, rgba(255,0,200,0.15), transparent 40%),
+      radial-gradient(circle at 85% 80%, rgba(0,255,255,0.12), transparent 40%),
+      radial-gradient(circle at 50% 50%, rgba(130,0,255,0.10), transparent 50%);
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .container {
+    position: relative;
+    z-index: 2;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 30px 20px 80px;
+  }
+
+  header { text-align: center; padding: 40px 20px 30px; }
+
+  header h1 {
+    font-size: 3.2rem;
+    font-weight: 900;
+    background: linear-gradient(90deg, #00fff7, #ff00c8, #a200ff, #00fff7);
+    background-size: 300% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: flow 4s linear infinite;
+    letter-spacing: 2px;
+  }
+
+  @keyframes flow {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 300% 50%; }
+  }
+
+  header p { margin-top: 12px; font-size: 1.1rem; color: #9d8ec9; }
+
+  /* شبكة الأقسام */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    margin-top: 20px;
+  }
+
+  .card {
+    position: relative;
+    background: rgba(18, 6, 38, 0.85);
+    border: 2px solid rgba(0, 255, 247, 0.35);
+    border-radius: 20px;
+    padding: 28px 24px;
+    overflow: hidden;
+    transition: transform .3s, box-shadow .3s, border-color .3s;
+    backdrop-filter: blur(6px);
+    cursor: pointer;
+  }
+
+  .card::before {
+    content: "50";
+    position: absolute;
+    top: -10px;
+    left: 15px;
+    font-size: 90px;
+    font-weight: 900;
+    color: rgba(255, 0, 200, 0.08);
+    pointer-events: none;
+  }
+
+  .card:hover {
+    transform: translateY(-8px) scale(1.02);
+    border-color: #ff00c8;
+    box-shadow: 0 0 30px rgba(255,0,200,0.45), 0 0 60px rgba(0,255,247,0.25);
+  }
+
+  .card:nth-child(1) { border-color: rgba(0,255,247,0.4); }
+  .card:nth-child(2) { border-color: rgba(255,0,200,0.4); }
+  .card:nth-child(3) { border-color: rgba(162,0,255,0.4); }
+  .card:nth-child(4) { border-color: rgba(0,255,150,0.4); }
+
+  .card-title {
+    font-size: 1.8rem;
+    font-weight: 800;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .card:nth-child(1) .card-title { color: #00fff7; }
+  .card:nth-child(2) .card-title { color: #ff4dd8; }
+  .card:nth-child(3) .card-title { color: #c77dff; }
+  .card:nth-child(4) .card-title { color: #00ffa3; }
+
+  .card-title .badge {
+    font-size: 0.8rem;
+    padding: 4px 10px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.08);
+    color: #fff;
+  }
+
+  .card-line {
+    height: 3px;
+    width: 60%;
+    border-radius: 5px;
+    margin: 10px 0 16px;
+    background: linear-gradient(90deg, currentColor, transparent);
+    opacity: 0.7;
+  }
+
+  .card:nth-child(1) .card-line { color: #00fff7; }
+  .card:nth-child(2) .card-line { color: #ff00c8; }
+  .card:nth-child(3) .card-line { color: #a200ff; }
+  .card:nth-child(4) .card-line { color: #00ffa3; }
+
+  .card p { font-size: 1rem; line-height: 1.9; color: #cbb8f0; }
+
+  .card-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 18px;
+    padding: 10px 22px;
+    border-radius: 30px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: #0a0014;
+    background: linear-gradient(90deg, #00fff7, #ff00c8);
+    background-size: 200% 100%;
+    transition: transform .25s, box-shadow .25s, background-position .4s;
+    box-shadow: 0 0 18px rgba(0,255,247,0.35);
+  }
+
+  .card:hover .card-link {
+    background-position: 100% 0;
+    box-shadow: 0 0 28px rgba(255,0,200,0.6);
+  }
+
+  /* ===== صفحة القسم (تظهر عند الضغط) ===== */
+  .section-page {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    background: rgba(5, 0, 15, 0.97);
+    overflow-y: auto;
+    padding: 40px 20px 80px;
+    animation: fadeIn .35s ease;
+  }
+
+  .section-page.active { display: block; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: scale(.97); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  .section-page::before {
+    content: "50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50 50";
+    position: fixed;
+    inset: 0;
+    font-size: 40px;
+    font-weight: 900;
+    color: rgba(0, 255, 255, 0.06);
+    line-height: 1.6;
+    letter-spacing: 8px;
+    word-spacing: 20px;
+    z-index: -1;
+    pointer-events: none;
+    word-break: break-all;
+  }
+
+  .section-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+  }
+
+  .back-btn {
+    display: inline-block;
+    padding: 10px 20px;
+    border-radius: 30px;
+    background: rgba(255,255,255,0.08);
+    border: 2px solid rgba(255,255,255,0.25);
+    color: #fff;
+    font-weight: 700;
+    cursor: pointer;
+    margin-bottom: 30px;
+    transition: all .25s;
+    font-size: 1rem;
+  }
+
+  .back-btn:hover {
+    background: rgba(255,255,255,0.15);
+    box-shadow: 0 0 20px rgba(255,255,255,0.3);
+  }
+
+  .hero {
+    background: rgba(18, 6, 38, 0.85);
+    border: 2px solid;
+    border-radius: 25px;
+    padding: 45px 35px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: "50";
+    position: absolute;
+    top: -30px;
+    left: 20px;
+    font-size: 180px;
+    font-weight: 900;
+    opacity: 0.08;
+    pointer-events: none;
+  }
+
+  .hero h1 {
+    font-size: 3rem;
+    font-weight: 900;
+    margin-bottom: 15px;
+    position: relative;
+  }
+
+  .hero .sub {
+    font-size: 1.2rem;
+    color: #9d8ec9;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+  }
+
+  .hero p {
+    font-size: 1.1rem;
+    line-height: 2;
+    color: #cbb8f0;
+    max-width: 650px;
+    margin: 0 auto 25px;
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 30px;
+  }
+
+  .stat {
+    border-radius: 15px;
+    padding: 20px 10px;
+  }
+
+  .stat .num {
+    font-size: 2.2rem;
+    font-weight: 900;
+  }
+
+  .stat .lbl {
+    font-size: 0.9rem;
+    color: #9d8ec9;
+    margin-top: 5px;
+  }
+
+  footer {
+    text-align: center;
+    margin-top: 50px;
+    padding: 25px 10px;
+    border-top: 1px solid rgba(0,255,247,0.2);
+    color: #7d6aa8;
+  }
+
+  footer .big50 {
+    font-size: 2.5rem;
+    font-weight: 900;
+    background: linear-gradient(90deg, #00fff7, #ff00c8);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    display: inline-block;
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%,100% { transform: scale(1); opacity: .9; }
+    50% { transform: scale(1.12); opacity: 1; }
+  }
+
+  @media (max-width: 700px) {
+    .grid { grid-template-columns: 1fr; }
+    header h1 { font-size: 2.2rem; }
+    .hero h1 { font-size: 2rem; }
+    .stats { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- ================= الرئيسية ================= -->
+  <div class="container" id="home">
+    <header>
+      <h1>⛩ خمسين خمسين ⛩</h1>
+      <p>عالم الجيمنج · أربعة أقسام · رقم ٥٠ في كل مكان</p>
+    </header>
+
+    <div class="grid">
+
+      <div class="card" onclick="openSection('sajjad')">
+        <div class="card-title">🎮 سجاد <span class="badge">50</span></div>
+        <div class="card-line"></div>
+        <p>هنا يبدأ <b>سجاد</b> رحلته الأسطورية. ٥٠ مهارة و٥٠ تحدّي، وأسلوب ما يتكرّر.</p>
+        <span class="card-link">زيارة القسم ←</span>
+      </div>
+
+      <div class="card" onclick="openSection('ali')">
+        <div class="card-title">🕹 علي <span class="badge">50</span></div>
+        <div class="card-line"></div>
+        <p><b>علي</b> ما يلعب إلا بذكاء. ٥٠ خطّة و٥٠ حركة، استراتيجية وسرعة.</p>
+        <span class="card-link">زيارة القسم ←</span>
+      </div>
+
+      <div class="card" onclick="openSection('hasan')">
+        <div class="card-title">👾 حسن <span class="badge">50</span></div>
+        <div class="card-line"></div>
+        <p><b>حسن</b> صاحب الطابع الخاص. ٥٠ لون و٥٠ أسلوب، يدمج الجيمنج بالفن.</p>
+        <span class="card-link">زيارة القسم ←</span>
+      </div>
+
+      <div class="card" onclick="openSection('yousef')">
+        <div class="card-title">🎯 يوسف <span class="badge">50</span></div>
+        <div class="card-line"></div>
+        <p><b>يوسف</b> دقيق كأنه قنّاص. ٥٠ هدف و٥٠ إصابة، هدوء وتركيز.</p>
+        <span class="card-link">زيارة القسم ←</span>
+      </div>
+
+    </div>
+
+    <footer>
+      <div class="big50">50</div>
+      <p>كل شي خمسين خمسين · Gaming Zone · ٥٠ في كل مكان</p>
+    </footer>
+  </div>
+
+  <!-- ================= صفحة سجاد ================= -->
+  <div class="section-page" id="page-sajjad">
+    <div class="section-inner">
+      <button class="back-btn" onclick="closeSection()">→ رجوع للرئيسية</button>
+      <div class="hero" style="border-color: rgba(0,255,247,0.5); box-shadow: 0 0 40px rgba(0,255,247,0.25);">
+        <h1 style="color:#00fff7; text-shadow:0 0 30px rgba(0,255,247,0.7);">🎮 سجاد</h1>
+        <div class="sub">50 · LEVEL MAX</div>
+        <p>هنا يبدأ <b>سجاد</b> رحلته الأسطورية في عالم الألعاب. خمسين وخمسين، ٥٠ مهارة و٥٠ تحدّي، وأسلوب لعب ما يتكرّر. جاهز يكتسح الساحة؟</p>
+        <div class="stats">
+          <div class="stat" style="background:rgba(0,255,247,0.08); border:1px solid rgba(0,255,247,0.3);">
+            <div class="num" style="color:#00fff7; text-shadow:0 0 20px rgba(0,255,247,0.6);">50</div>
+            <div class="lbl">مهارة</div>
+          </div>
+          <div class="stat" style="background:rgba(0,255,247,0.08); border:1px solid rgba(0,255,247,0.3);">
+            <div class="num" style="color:#00fff7; text-shadow:0 0 20px rgba(0,255,247,0.6);">50</div>
+            <div class="lbl">تحدّي</div>
+          </div>
+          <div class="stat" style="background:rgba(0,255,247,0.08); border:1px solid rgba(0,255,247,0.3);">
+            <div class="num" style="color:#00fff7; text-shadow:0 0 20px rgba(0,255,247,0.6);">50</div>
+            <div class="lbl">فوز</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= صفحة علي ================= -->
+  <div class="section-page" id="page-ali">
+    <div class="section-inner">
+      <button class="back-btn" onclick="closeSection()">→ رجوع للرئيسية</button>
+      <div class="hero" style="border-color: rgba(255,0,200,0.5); box-shadow: 0 0 40px rgba(255,0,200,0.25);">
+        <h1 style="color:#ff4dd8; text-shadow:0 0 30px rgba(255,0,200,0.7);">🕹 علي</h1>
+        <div class="sub">50 · PRO PLAYER</div>
+        <p><b>علي</b> ما يلعب إلا بذكاء. خمسين خطّة وخمسين حركة، كل جولة عنده ٥٠ احتمال للفوز. استراتيجية، سرعة، وإبداع في كل ضغطة زر.</p>
+        <div class="stats">
+          <div class="stat" style="background:rgba(255,0,200,0.08); border:1px solid rgba(255,0,200,0.3);">
+            <div class="num" style="color:#ff4dd8; text-shadow:0 0 20px rgba(255,0,200,0.6);">50</div>
+            <div class="lbl">خطّة</div>
+          </div>
+          <div class="stat" style="background:rgba(255,0,200,0.08); border:1px solid rgba(255,0,200,0.3);">
+            <div class="num" style="color:#ff4dd8; text-shadow:0 0 20px rgba(255,0,200,0.6);">50</div>
+            <div class="lbl">حركة</div>
+          </div>
+          <div class="stat" style="background:rgba(255,0,200,0.08); border:1px solid rgba(255,0,200,0.3);">
+            <div class="num" style="color:#ff4dd8; text-shadow:0 0 20px rgba(255,0,200,0.6);">50</div>
+            <div class="lbl">فوز</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= صفحة حسن ================= -->
+  <div class="section-page" id="page-hasan">
+    <div class="section-inner">
+      <button class="back-btn" onclick="closeSection()">→ رجوع للرئيسية</button>
+      <div class="hero" style="border-color: rgba(162,0,255,0.5); box-shadow: 0 0 40px rgba(162,0,255,0.25);">
+        <h1 style="color:#c77dff; text-shadow:0 0 30px rgba(162,0,255,0.7);">👾 حسن</h1>
+        <div class="sub">50 · CREATIVE MODE</div>
+        <p><b>حسن</b> صاحب الطابع الخاص. خمسين لون وخمسين أسلوب، يدمج الجيمنج بالفن. ٥٠ فكرة جديدة كل يوم، والنتيجة دائمًا شي ما شفته من قبل.</p>
+        <div class="stats">
+          <div class="stat" style="background:rgba(162,0,255,0.08); border:1px solid rgba(162,0,255,0.3);">
+            <div class="num" style="color:#c77dff; text-shadow:0 0 20px rgba(162,0,255,0.6);">50</div>
+            <div class="lbl">لون</div>
+          </div>
+          <div class="stat" style="background:rgba(162,0,255,0.08); border:1px solid rgba(162,0,255,0.3);">
+            <div class="num" style="color:#c77dff; text-shadow:0 0 20px rgba(162,0,255,0.6);">50</div>
+            <div class="lbl">أسلوب</div>
+          </div>
+          <div class="stat" style="background:rgba(162,0,255,0.08); border:1px solid rgba(162,0,255,0.3);">
+            <div class="num" style="color:#c77dff; text-shadow:0 0 20px rgba(162,0,255,0.6);">50</div>
+            <div class="lbl">فكرة</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= صفحة يوسف ================= -->
+  <div class="section-page" id="page-yousef">
+    <div class="section-inner">
+      <button class="back-btn" onclick="closeSection()">→ رجوع للرئيسية</button>
+      <div class="hero" style="border-color: rgba(0,255,150,0.5); box-shadow: 0 0 40px rgba(0,255,150,0.25);">
+        <h1 style="color:#00ffa3; text-shadow:0 0 30px rgba(0,255,150,0.7);">🎯 يوسف</h1>
+        <div class="sub">50 · SNIPER MODE</div>
+        <p><b>يوسف</b> دقيق كأنه قنّاص. خمسين هدف وخمسين إصابة، ٥٠ فرصة وما يضيّعها. هدوء، تركيز، وضربة واحدة تحسم كل شي.</p>
+        <div class="stats">
+          <div class="stat" style="background:rgba(0,255,150,0.08); border:1px solid rgba(0,255,150,0.3);">
+            <div class="num" style="color:#00ffa3; text-shadow:0 0 20px rgba(0,255,150,0.6);">50</div>
+            <div class="lbl">هدف</div>
+          </div>
+          <div class="stat" style="background:rgba(0,255,150,0.08); border:1px solid rgba(0,255,150,0.3);">
+            <div class="num" style="color:#00ffa3; text-shadow:0 0 20px rgba(0,255,150,0.6);">50</div>
+            <div class="lbl">إصابة</div>
+          </div>
+          <div class="stat" style="background:rgba(0,255,150,0.08); border:1px solid rgba(0,255,150,0.3);">
+            <div class="num" style="color:#00ffa3; text-shadow:0 0 20px rgba(0,255,150,0.6);">50</div>
+            <div class="lbl">فرصة</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function openSection(name) {
+      closeSection();
+      document.getElementById('page-' + name).classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeSection() {
+      document.querySelectorAll('.section-page').forEach(p => p.classList.remove('active'));
+      document.body.style.overflow = '';
+    }
+    // ESC للإغلاق
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeSection();
+    });
+  </script>
+
+</body>
+</html>
